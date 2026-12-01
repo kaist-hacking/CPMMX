@@ -35,7 +35,7 @@ def parse_echidna_result_file(file_path):
                 if latest_run_time > 1200:
                     return (False, latest_run_time)
             if result_pattern in line:
-                if line.split(':')[-1] == "passing":
+                if line.split(':')[-1].strip().startswith(("passing", "passed")):
                     return (False, latest_run_time)
                 else:
                     # print("INVARIANT BROKEN?")
